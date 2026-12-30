@@ -96,6 +96,50 @@ body.sticky-bottom-footer {
   }
 }
 
+.home-experience {
+  .position {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 0 1rem;
+    margin-top: 1rem;
+  }
+
+  img {
+    align-self: center;
+    object-fit: contain;
+  }
+
+  img[src$="/shanghaitech.png"] {
+    border-radius: 50%;
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .position-dates {
+    font-size: 0.9rem;
+    line-height: 1.5rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .position {
+      grid-template-columns: auto 1fr;
+    }
+
+    .position-dates {
+      grid-column: 2;
+    }
+  }
+}
+
 // Section dividers (--- in markdown) clear the profile photo float,
 // so subsections like Education always start full-width below the photo.
 // Semantically correct: <hr> signals a content boundary and should clear floats.
@@ -103,8 +147,12 @@ body.sticky-bottom-footer {
   clear: both;
 }
 
-@media (max-width: 576px) {
-  .profile {
+@media (max-width: 575.98px) {
+  .post article h2 {
+    font-size: 1.5rem;
+  }
+
+  .post .profile {
     width: 50%;
     float: none !important;
     margin: 0 auto 1.5rem !important;

@@ -114,6 +114,14 @@ nav_order: 5
       <div class="cv-section-content">
         <article class="cv-entry">
           <div>
+            <h3>AGIBOT</h3>
+            <p class="cv-entry-meta"><span class="cv-highlight">Spatial Intelligence Intern</span></p>
+          </div>
+          <time>Dec 2026 – Present</time>
+        </article>
+
+        <article class="cv-entry">
+          <div>
             <h3>Changan Automobile</h3>
             <p class="cv-entry-meta"><span class="cv-highlight">Intern</span> · Autonomous Driving Group · Chongqing, China</p>
           </div>

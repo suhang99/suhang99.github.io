@@ -89,7 +89,11 @@
           font-style: normal;
         }
 
-        > span.more-authors {
+        > button.more-authors {
+          background: none;
+          padding: 0;
+          border: 0;
+          font: inherit;
           color: var(--global-text-color-light);
           border-bottom: 1px dashed var(--global-text-color-light);
           cursor: pointer;

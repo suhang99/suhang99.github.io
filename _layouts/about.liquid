@@ -11,7 +11,15 @@ layout: default
         {{ site.title }}
       {% endif %}
     </h1>
-    <p class="desc">{{ page.subtitle }}</p>
+    <p class="desc">
+      {%- assign roles = page.subtitle | split: ' | ' -%}
+      {%- for role in roles -%}
+        <span class="d-block d-sm-inline">{{ role }}</span>
+        {%- unless forloop.last -%}
+          <span class="d-none d-sm-inline"> | </span>
+        {%- endunless -%}
+      {%- endfor -%}
+    </p>
   </header>
 
   <article>
@@ -19,18 +27,12 @@ layout: default
       <div class="profile float-{% if page.profile.align == 'left' %}left{% else %}right{% endif %}">
         {% if page.profile.image %}
           {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
+          {% assign profile_image_class = 'img-fluid z-depth-1 rounded' %}
           {% if page.profile.image_circular %}
             {% assign profile_image_class = 'img-fluid z-depth-1 rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid z-depth-1
-      rounded' %}
           {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) {{ site.max_width | minus: 30 | times: 0.3}}px, (min-width: 576px)
-      30vw, 95vw"{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=page.profile.image
-            cache_bust=true
-          %}
+          {% capture full_name %}{{ site.first_name }} {{ site.last_name }}{% endcapture %}
+          {% include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes="(max-width: 576px) 50vw, 180px" alt=full_name cache_bust=true %}
         {% endif %}
         {% if page.profile.more_info %}
           <div class="more-info">{{ page.profile.more_info }}</div>
@@ -42,6 +44,24 @@ layout: default
     {% endif %}
 
     <div class="clearfix">{{ content }}</div>
+
+    {% if page.experience %}
+      <hr>
+      <section class="home-experience" aria-labelledby="experience">
+        <h2 id="experience">Experience &amp; Education</h2>
+        {% for position in page.experience %}
+          <div class="position">
+            <img src="{{ '/assets/logos/' | append: position.logo | relative_url }}" alt="" width="32" height="32">
+            <div>
+              <h3>{{ position.organization }}</h3>
+              {{ position.role | markdownify }}
+            </div>
+            <span class="position-dates">{{ position.dates }}</span>
+          </div>
+        {% endfor %}
+      </section>
+      <hr>
+    {% endif %}
 
     <!-- News -->
     {% if page.announcements and page.announcements.enabled %}

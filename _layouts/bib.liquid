@@ -33,9 +33,12 @@
           loop
           playsinline
           preload="metadata"
+          {% if entry.preview %}
+            poster="{{ '/assets/img/publication_preview/' | append: entry.preview | relative_url }}"
+          {% endif %}
           aria-label="{{ entry.title }} preview video"
         >
-          <source src="{{ '/assets/video/' | append: entry.preview_video | relative_url }}" type="video/mp4">
+          <source src="{{ '/assets/video/' | append: entry.preview_video | relative_url | bust_file_cache }}" type="video/mp4">
         </video>
       {% elsif entry.preview %}
         {% if entry.preview contains '://' %}
@@ -129,7 +132,8 @@
         {%- endfor -%}
         {%- assign more_authors_show = more_authors_show | regex_replace: '([*∗†‡§¶‖&^]+)', '<sup>\1</sup>' -%}
         , and
-        <span
+        <button
+          type="button"
           class="more-authors"
           title="click to view {{ more_authors_hide }}"
           onclick="
@@ -146,7 +150,7 @@
           "
         >
           {{- more_authors_hide -}}
-        </span>
+        </button>
       {% endif %}
       {% if entry.annotation %}
         <i
